@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="A clean, responsive personal workspace web app.">
+<title>Workspace — Home</title>
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--text:#202124;--muted:#687078;--line:#e6e8eb;--primary:#1a73e8;--primary-dark:#1558b0;--soft:#eaf2fe;--danger:#c5221f;--radius:16px;--shadow:0 8px 28px rgba(25,35,50,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}.brandmark{width:32px;height:32px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800}
+.top-actions{display:flex;align-items:center;gap:10px}.user-chip{color:var(--muted);font-size:13px}
+main{max-width:1180px;margin:28px auto;padding:0 20px 50px}.auth-wrap{max-width:440px;margin:55px auto}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}.auth-card{padding:30px}.eyebrow{color:var(--primary);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:28px;line-height:1.2;margin:8px 0}h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:13px}
+.field{display:grid;gap:6px;margin:14px 0}.field label{font-weight:600;font-size:13px}.field input,.field textarea,.field select{width:100%;border:1px solid #d7dce1;border-radius:10px;padding:12px 13px;background:#fff;color:var(--text);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #1a73e81c}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:650;background:var(--primary);color:white}.btn:hover{background:var(--primary-dark)}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#f1f3f4;color:#30343a}.btn.secondary:hover{background:#e7e9eb}.btn.ghost{background:transparent;color:var(--primary);padding:8px}.btn.danger{background:#fce8e6;color:var(--danger)}.btn.full{width:100%}
+.auth-links{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px;flex-wrap:wrap}.link{border:0;background:none;color:var(--primary);padding:0;font-weight:600}
+.notice{padding:12px 14px;border-radius:10px;background:#fff7e0;color:#765500;font-size:13px;margin:14px 0}.success{background:#e6f4ea;color:#137333}.error{background:#fce8e6;color:#b3261e}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px}.sidebar{align-self:start;position:sticky;top:84px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 13px;border-radius:10px;color:#4b535b;font-weight:600}.nav button.active,.nav button:hover{background:var(--soft);color:var(--primary)}
+.content{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.welcome p{margin:7px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{padding:18px}.stat .num{font-size:27px;font-weight:750;margin-top:4px}.panel{margin-bottom:18px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.activity{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--primary);margin-top:7px;flex:none}.activity strong{display:block}.activity time{font-size:12px;color:var(--muted)}
+.empty{padding:24px;text-align:center;color:var(--muted);background:#fafbfc;border:1px dashed var(--line);border-radius:12px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.footer{text-align:center;color:#89919a;font-size:12px;padding:25px 0 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:static}.nav{display:flex;overflow:auto;padding-bottom:5px}.nav button{white-space:nowrap}.grid{grid-template-columns:1fr 1fr}.welcome{display:block}.welcome .toolbar{margin-top:14px}}
+@media(max-width:460px){main{margin:18px auto;padding:0 13px 35px}.topbar{padding:0 14px}.grid{grid-template-columns:1fr 1fr}.card{padding:18px}.auth-card{padding:23px}.user-chip{display:none}.profile-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">W</span><span>Workspace</span></div>
+  <div class="top-actions"><span id="topUser" class="user-chip"></span><button id="topLogout" class="btn secondary hidden" type="button">Log out</button></div>
+</header>
+
+<main>
+  <section id="authView" class="auth-wrap">
+    <div class="card auth-card">
+      <div class="eyebrow">Your personal space</div>
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authSubtitle" class="muted">Sign in to open your workspace.</p>
+      <div id="authMessage" class="notice hidden" role="status"></div>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com"></div>
+        <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></div>
+        <button class="btn full" type="submit">Sign in</button>
+      </form>
+      <form id="registerForm" class="hidden">
+        <div class="field"><label for="regName">Full name</label><input id="regName" required maxlength="60" autocomplete="name" placeholder="Your name"></div>
+        <div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="regPassword">Create password</label><input id="regPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"></div>
+        <button class="btn full" type="submit">Create account</button>
+      </form>
+      <div class="auth-links"><button id="switchAuth" class="link" type="button">Create an account</button><button id="forgotBtn" class="link" type="button">Forgot password?</button></div>
+      <div class="notice">This standalone version stores demo accounts on this device only. Do not use a real or reused password.</div>
+    </div>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="layout">
+      <aside class="sidebar card">
+        <nav class="nav" aria-label="Main navigation">
+          <button class="active" data-page="home">Overview</button>
+          <button data-page="history">Activity history</button>
+          <button data-page="profile">My profile</button>
+          <button data-page="settings">Settings</button>
+        </nav>
+      </aside>
+      <div class="content">
+        <section id="page-home" class="page">
+          <div class="welcome"><div><div class="eyebrow">Dashboard</div><h1 id="welcomeTitle">Welcome</h1><p>Your personal workspace at a glance.</p></div><div class="toolbar"><button class="btn secondary" id="quickHistory">View history</button></div></div>
+          <div class="grid">
+            <div class="card stat"><div class="muted small">Account status</div><div class="num">Active</div></div>
+            <div class="card stat"><div class="muted small">Recorded activities</div><div id="activityCount" class="num">0</div></div>
+            <div class="card stat"><div class="muted small">Workspace</div><div class="num">Ready</div></div>
+          </div>
+          <div class="card panel"><div class="row"><h2>Recent activity</h2><button class="link" data-goto="history">See all</button></div><div id="recentList"></div></div>
+          <div class="card panel"><h2>Quick note</h2><p class="muted small">Save a note to your local workspace.</p><div class="field"><textarea id="quickNote" rows="3" maxlength="1000" placeholder="Write something..."></textarea></div><div class="row"><span id="noteStatus" class="muted small"></span><button id="saveNote" class="btn" type="button">Save note</button></div></div>
+        </section>
+
+        <section id="page-history" class="page hidden">
+          <div class="welcome"><div><div class="eyebrow">Your account</div><h1>Activity history</h1><p>Recent actions recorded in this browser.</p></div><button id="clearHistory" class="btn secondary" type="button">Clear history</button></div>
+          <div class="card"><div id="historyList"></div></div>
+        </section>
+
+        <section id="page-profile" class="page hidden">
+          <div class="welcome"><div><div class="eyebrow">Account</div><h1>My profile</h1><p>Update the details shown in your workspace.</p></div></div>
+          <div class="card"><form id="profileForm"><div class="profile-grid"><div class="field"><label for="profileName">Full name</label><input id="profileName" maxlength="60" required></div><div class="field"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" disabled></div></div><button class="btn" type="submit">Save profile</button></form></div>
+        </section>
+
+        <section id="page-settings" class="page hidden">
+          <div class="welcome"><div><div class="eyebrow">Preferences</div><h1>Settings</h1><p>Manage this browser-based workspace.</p></div></div>
+          <div class="card panel"><h2>Data and privacy</h2><p class="muted small">Your demo data is saved in this browser's local storage. Clearing browser data may remove it. It does not sync to another device.</p><button id="exportData" class="btn secondary" type="button">Export my data</button></div>
+          <div class="card panel"><h2>Account</h2><p class="muted small">Sign out of the current local session.</p><button id="settingsLogout" class="btn danger" type="button">Log out</button></div>
+        </section>
+        <div class="footer">Workspace · Standalone web app</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const USERS_KEY = 'workspace_demo_users_v1';
+  const SESSION_KEY = 'workspace_demo_session_v1';
+  let currentUser = null;
+
+  const readUsers = () => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch { return {}; } };
+  const writeUsers = users => localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  const keyFor = email => email.trim().toLowerCase();
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const timeLabel = value => new Date(value).toLocaleString();
+  function record(action) {
+    if (!currentUser) return;
+    currentUser.history.unshift({ action, at: new Date().toISOString() });
+    currentUser.history = currentUser.history.slice(0, 100);
+    persistCurrent();
+  }
+  function persistCurrent() {
+    const users = readUsers();
+    users[currentUser.email] = currentUser;
+    writeUsers(users);
+    renderDashboard();
+  }
+  function showMessage(message, type='') {
+    const el = $('authMessage'); el.textContent = message; el.className = 'notice ' + type;
+  }
+  function showAuth(mode='login') {
+    $('authView').classList.remove('hidden'); $('appView').classList.add('hidden'); $('topLogout').classList.add('hidden'); $('topUser').textContent='';
+    const login = mode === 'login';
+    $('loginForm').classList.toggle('hidden', !login);
+    $('registerForm').classList.toggle('hidden', login);
+    $('authTitle').textContent = login ? 'Welcome back' : 'Create your account';
+    $('authSubtitle').textContent = login ? 'Sign in to open your workspace.' : 'Create a local account for this browser.';
+    $('switchAuth').textContent = login ? 'Create an account' : 'Back to sign in';
+    $('forgotBtn').classList.toggle('hidden', !login);
+    $('authMessage').classList.add('hidden');
+  }
+  function openApp() {
+    $('authView').classList.add('hidden'); $('appView').classList.remove('hidden'); $('topLogout').classList.remove('hidden');
+    $('topUser').textContent = currentUser.name;
+    $('welcomeTitle').textContent = 'Welcome, ' + currentUser.name.split(' ')[0];
+    $('profileName').value = currentUser.name; $('profileEmail').value = currentUser.email;
+    renderDashboard(); showPage('home');
+  }
+  function renderDashboard() {
+    if (!currentUser) return;
+    $('activityCount').textContent = currentUser.history.length;
+    const items = currentUser.history.slice(0,5);
+    $('recentList').innerHTML = items.length ? items.map(item => activityHTML(item)).join('') : '<div class="empty">No activity yet. Your actions will appear here.</div>';
+    $('historyList').innerHTML = currentUser.history.length ? currentUser.history.map(item => activityHTML(item)).join('') : '<div class="empty">Your activity history is empty.</div>';
+    $('quickNote').value = currentUser.note || '';
+  }
+  function activityHTML(item) {
+    return '<div class="activity"><span class="dot"></span><div><strong>'+safe(item.action)+'</strong><time>'+safe(timeLabel(item.at))+'</time></div></div>';
+  }
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(el => el.classList.add('hidden'));
+    $('page-'+page).classList.remove('hidden');
+    document.querySelectorAll('.nav button').forEach(btn => btn.classList.toggle('active', btn.dataset.page === page));
+  }
+  function signOut() {
+    if (currentUser) record('Signed out');
+    localStorage.removeItem(SESSION_KEY); currentUser = null; showAuth('login');
+  }
+  $('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = keyFor($('loginEmail').value), password = $('loginPassword').value, users = readUsers(), user = users[email];
+    if (!user || user.password !== password) { showMessage('The email or password is incorrect.', 'error'); return; }
+    currentUser = user; localStorage.setItem(SESSION_KEY, email); record('Signed in'); openApp();
+  });
+  $('registerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('regName').value.trim(), email = keyFor($('regEmail').value), password = $('regPassword').value, users = readUsers();
+    if (name.length < 2) { showMessage('Please enter your full name.', 'error'); return; }
+    if (password.length < 6) { showMessage('Use at least 6 characters for this demo password.', 'error'); return; }
+    if (users[email]) { showMessage('An account with this email already exists on this browser.', 'error'); return; }
+    currentUser = { name, email, password, history: [], note: '', createdAt: new Date().toISOString() };
+    users[email] = currentUser; writeUsers(users); localStorage.setItem(SESSION_KEY, email); record('Account created'); openApp();
+  });
+  $('switchAuth').addEventListener('click', () => showAuth($('registerForm').classList.contains('hidden') ? 'register' : 'login'));
+  $('forgotBtn').addEventListener('click', () => showMessage('This standalone file cannot send password reset emails. Use a real authentication backend for password recovery.', 'error'));
+  $('topLogout').addEventListener('click', signOut); $('settingsLogout').addEventListener('click', signOut);
+  document.querySelectorAll('.nav button').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
+  document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.goto)));
+  $('quickHistory').addEventListener('click', () => showPage('history'));
+  $('profileForm').addEventListener('submit', e => { e.preventDefault(); const name=$('profileName').value.trim(); if(name.length<2)return; currentUser.name=name; record('Profile updated'); $('topUser').textContent=name; $('welcomeTitle').textContent='Welcome, '+name.split(' ')[0]; alert('Profile saved on this browser.'); });
+  $('saveNote').addEventListener('click', () => { currentUser.note=$('quickNote').value; record('Quick note saved'); $('noteStatus').textContent='Saved'; });
+  $('clearHistory').addEventListener('click', () => { if(confirm('Clear all activity history for this account on this browser?')) { currentUser.history=[]; persistCurrent(); } });
+  $('exportData').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({name:currentUser.name,email:currentUser.email,history:currentUser.history,note:currentUser.note,createdAt:currentUser.createdAt},null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download='workspace-data.json'; a.click(); URL.revokeObjectURL(url);
+  });
+  const savedEmail = localStorage.getItem(SESSION_KEY), users = readUsers();
+  if (savedEmail && users[savedEmail]) { currentUser=users[savedEmail]; openApp(); } else { localStorage.removeItem(SESSION_KEY); showAuth('login'); }
+})();
+</script>
+</body>
+  </html>
+  
